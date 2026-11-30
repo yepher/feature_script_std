@@ -22,6 +22,7 @@ and its docs up to date.
 | `_export_manifest.json` | Export metadata: document id, version, per-file element ids, `failures` |
 | `LICENSE`, `README.pdf` | Uploaded-file tabs from the Onshape document (MIT license; std README) |
 | `README.md` | Repo readme (links to the DeepWiki); not part of the export |
+| `CHANGELOG.md` | Per-sync summary of library changes, plus changes to repo-owned files |
 | `.devin/wiki.json` | DeepWiki page structure and notes (see below) |
 | `tools/` | Export script and update instructions. **Gitignored**, so it's local only |
 
@@ -31,15 +32,17 @@ and its docs up to date.
   are overwritten on every sync. Upstream changes belong in Onshape, not here.
 - Library updates come only from re-exporting with `tools/LATEST_SCRIPT.js`, following `tools/README.md`.
   Commit a sync on its own, with a message like `Version: <versionName>`.
+- After a sync, add an entry to `CHANGELOG.md` listing the substantive changes. Skip lines that only bump the
+  `FeatureScript <N>;` header or import versions, and list the new `FeatureScriptVersionNumber` values.
 - The sync uses `rsync --delete`, which would delete repo-owned files. Exclude `.devin/`, `README.md`,
-  `AGENTS.md` and `CLAUDE.md` as well as `.git`, `.gitignore` and `tools/`:
+  `AGENTS.md`, `CLAUDE.md` and `CHANGELOG.md` as well as `.git`, `.gitignore` and `tools/`:
   ```sh
   rsync -av --delete \
     --exclude .git --exclude .gitignore --exclude tools/ --exclude .devin/ \
-    --exclude README.md --exclude AGENTS.md --exclude CLAUDE.md \
+    --exclude README.md --exclude AGENTS.md --exclude CLAUDE.md --exclude CHANGELOG.md \
     ~/Downloads/onshape-fs-<version>/ ./
   ```
-- The files you can edit are `README.md`, `AGENTS.md`, `CLAUDE.md` and `.devin/wiki.json`.
+- The files you can edit are `README.md`, `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md` and `.devin/wiki.json`.
 
 ## Navigating the library
 
