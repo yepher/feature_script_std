@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-30T00:02:28.476Z",
+  "exportedAt": "2026-12-24T14:38:07.891Z",
   "documentId": "12312312345abcabcabcdeff",
   "wvm": "w",
   "wvmId": "a855e4161c814f2e9ab3698a",
@@ -1264,6 +1264,11 @@
     {
       "name": "tessellatedloftreturnstatus.gen.fs",
       "elementId": "cbb5af1e57e846f9022887cf",
+      "type": "FEATURESTUDIO"
+    },
+    {
+      "name": "tessellationquality.gen.fs",
+      "elementId": "6b2e410177b9e104f5a9b857",
       "type": "FEATURESTUDIO"
     },
     {

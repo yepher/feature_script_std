@@ -5,6 +5,47 @@ one sync from the Onshape std document (see `_export_manifest.json`). Most files
 `FeatureScript <N>;` header and `import(... version : "<N>.0")` lines, so the entries below list only the real
 changes. The `V<N>_*` names are the new `FeatureScriptVersionNumber` values in `featurescriptversionnumber.gen.fs`.
 
+## 3149 (2026-12-24)
+
+Exported from the document's **workspace**, not a named version, so `versionName` in `_export_manifest.json` is
+`null`. File headers and imports say `3149`. 153 `.fs` files changed, 1 added, none removed.
+
+New version numbers, V3143 to V3149: `ASSIGNMENT_TARGET_EXPRESSIONS`, `UNIFORM_SCALE_CHECK`,
+`SPLIT_DISAMBIGUATION`, `MATERIAL_BUGS`, `MBD_ANGULAR_DIMENSIONS`, `CHECK_PART_SECOND_CLASS_TOPOLS`,
+`MATERIAL_LIBRARY_REFERENCE`. No other library file refers to these yet.
+
+### Added
+- **New module `tessellationquality.gen.fs`**: `TessellationQuality` enum (`AUTO`, `COARSE`, `MEDIUM`, `FINE`,
+  `VERY_FINE`), re-exported by `properties.fs`.
+- **Tessellation quality property** (`propertytype.gen.fs`, `properties.fs`): `setProperty` and `getProperty`
+  support the new `PropertyType.TESSELLATION_QUALITY`, with a `TessellationQuality` value. It can't be set as a
+  `CUSTOM` property.
+- **Material variables** (`variable.fs`): variables of type "Other" get a second choice, "Any" or "Material" (new
+  `OtherVariableType` enum), in both the Variable feature and variable studios. A material variable holds a
+  `Material`, displays its name, and fails with "Select material." when none is selected.
+- **Materials** (`properties.fs`): new `MaterialParameter` type for material parameters, and `Material` accepts
+  the optional fields `materialId`, `libraryName` (both strings) and `libraryReference`.
+- **Parameter libraries** (`configurationInfo.fs`): internal `ParameterLibraryElementInfo` and
+  `ParameterLibrarySelection` types describe the selected library element to editing logic, which can change the
+  selected configuration.
+- `curvetype.gen.fs`: `CurveType.INTERSECTION` and `CurveType.CONIC`.
+- `surfacetype.gen.fs`: `SurfaceType.OFFSET`.
+- `errorstringenum.gen.fs`: `MATERIAL_VARIABLE_NOT_MATERIAL`, `SELECT_MATERIAL_DATA`,
+  `IMPORT_STUDIO_TRANSLATION_REQUEST_UNAVAILABLE`, `IMPORT_STUDIO_INTERMEDIATE_UNAVAILABLE`.
+
+### Changed
+- `variabletype.gen.fs`: `VariableType.ANY` is now labeled "Other" instead of "Any". The enum value is the same.
+- **Fillet manipulator** (`edgeBlendCommon.fs` `onFilletControlManipulatorChange`): new required
+  `nonCircularRadiusFieldName` parameter before `widthFieldName`. Code that calls this function must be updated.
+- **Sweep** (`sweep.fs` `sweepEditLogic`): removed the unused `isCreating` parameter.
+- `errorstringenum.gen.fs`: `MATERIAL_ASSIGNMENT_REQUIRED_FOR_SIMULATION` now says only non-fixed components need a
+  material.
+
+### Fixed
+- **Sheet metal corner break** (`sheetMetalCornerBreak.fs`): dragging the fillet manipulator with a
+  non-circular cross section now updates the feature's `radius` parameter. It used to write to
+  `nonCircularRadius`, which this feature doesn't have.
+
 ## 3132 (2026-11-29)
 
 Exported from the document's **workspace**, not a named version, so `versionName` in `_export_manifest.json` is

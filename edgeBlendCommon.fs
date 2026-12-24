@@ -1,18 +1,18 @@
-FeatureScript 3132; /* Automatically generated version */
+FeatureScript 3149; /* Automatically generated version */
 // This module is part of the FeatureScript Standard Library and is distributed under the MIT License.
 // See the LICENSE tab for the license text.
 // Copyright (c) 2013-Present PTC Inc.
 
-import(path : "onshape/std/blendcontroltype.gen.fs", version : "3132.0");
-import(path : "onshape/std/containers.fs", version : "3132.0");
-import(path : "onshape/std/edgeconvexitytype.gen.fs", version : "3132.0");
-import(path : "onshape/std/evaluate.fs", version : "3132.0");
-import(path : "onshape/std/feature.fs", version : "3132.0");
-import(path : "onshape/std/filletcrosssection.gen.fs", version : "3132.0");
-import(path : "onshape/std/manipulator.fs", version : "3132.0");
-import(path : "onshape/std/math.fs", version : "3132.0");
-import(path : "onshape/std/valueBounds.fs", version : "3132.0");
-import(path : "onshape/std/vector.fs", version : "3132.0");
+import(path : "onshape/std/blendcontroltype.gen.fs", version : "3149.0");
+import(path : "onshape/std/containers.fs", version : "3149.0");
+import(path : "onshape/std/edgeconvexitytype.gen.fs", version : "3149.0");
+import(path : "onshape/std/evaluate.fs", version : "3149.0");
+import(path : "onshape/std/feature.fs", version : "3149.0");
+import(path : "onshape/std/filletcrosssection.gen.fs", version : "3149.0");
+import(path : "onshape/std/manipulator.fs", version : "3149.0");
+import(path : "onshape/std/math.fs", version : "3149.0");
+import(path : "onshape/std/valueBounds.fs", version : "3149.0");
+import(path : "onshape/std/vector.fs", version : "3149.0");
 
 /**
 *   @internal
@@ -137,7 +137,7 @@ export function addFilletControlManipulator(context is Context, id is Id, defini
 /**
  *  fillet manipulator change function
  */
-export function onFilletControlManipulatorChange(context is Context, definition is map, newManipulators is map, manipulatorEntity is Query, widthFieldName is string) returns map
+export function onFilletControlManipulatorChange(context is Context, definition is map, newManipulators is map, manipulatorEntity is Query, nonCircularRadiusFieldName is string, widthFieldName is string) returns map
 {
     try
     {
@@ -158,7 +158,7 @@ export function onFilletControlManipulatorChange(context is Context, definition 
                 }
                 else
                 {
-                    definition.nonCircularRadius = radius;
+                    definition[nonCircularRadiusFieldName] = radius;
                 }
             }
             else
