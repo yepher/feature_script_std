@@ -1,12 +1,12 @@
-FeatureScript 3132; /* Automatically generated version */
+FeatureScript 3149; /* Automatically generated version */
 // Imports used in interface
-export import(path : "onshape/std/facecurvecreationtype.gen.fs", version : "3132.0");
+export import(path : "onshape/std/facecurvecreationtype.gen.fs", version : "3149.0");
 
 // Imports used internally
-import(path : "onshape/std/feature.fs", version : "3132.0");
-import(path : "onshape/std/valueBounds.fs", version : "3132.0");
-import(path : "onshape/std/evaluate.fs", version : "3132.0");
-import(path : "onshape/std/containers.fs", version : "3132.0");
+import(path : "onshape/std/feature.fs", version : "3149.0");
+import(path : "onshape/std/valueBounds.fs", version : "3149.0");
+import(path : "onshape/std/evaluate.fs", version : "3149.0");
+import(path : "onshape/std/containers.fs", version : "3149.0");
 
 /** @internal */
 export enum DirectionType

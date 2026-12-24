@@ -1,23 +1,23 @@
-FeatureScript 3132; /* Automatically generated version */
+FeatureScript 3149; /* Automatically generated version */
 // This module is part of the FeatureScript Standard Library and is distributed under the MIT License.
 // See the LICENSE tab for the license text.
 // Copyright (c) 2013-Present PTC Inc.
 
 // Imports used in interface
-export import(path : "onshape/std/blendcontroltype.gen.fs", version : "3132.0");
-export import(path : "onshape/std/chamfermethod.gen.fs", version : "3132.0");
-export import(path : "onshape/std/chamfertype.gen.fs", version : "3132.0");
-export import(path : "onshape/std/edgeBlendCommon.fs", version : "3132.0");
-export import(path : "onshape/std/filletcrosssection.gen.fs", version : "3132.0");
-export import(path : "onshape/std/manipulator.fs", version : "3132.0");
-export import(path : "onshape/std/query.fs", version : "3132.0");
+export import(path : "onshape/std/blendcontroltype.gen.fs", version : "3149.0");
+export import(path : "onshape/std/chamfermethod.gen.fs", version : "3149.0");
+export import(path : "onshape/std/chamfertype.gen.fs", version : "3149.0");
+export import(path : "onshape/std/edgeBlendCommon.fs", version : "3149.0");
+export import(path : "onshape/std/filletcrosssection.gen.fs", version : "3149.0");
+export import(path : "onshape/std/manipulator.fs", version : "3149.0");
+export import(path : "onshape/std/query.fs", version : "3149.0");
 
-import(path : "onshape/std/containers.fs", version : "3132.0");
-import(path : "onshape/std/feature.fs", version : "3132.0");
-import(path : "onshape/std/sheetMetalAttribute.fs", version : "3132.0");
-import(path : "onshape/std/sheetMetalInFlat.fs", version : "3132.0");
-import(path : "onshape/std/sheetMetalUtils.fs", version : "3132.0");
-import(path : "onshape/std/valueBounds.fs", version : "3132.0");
+import(path : "onshape/std/containers.fs", version : "3149.0");
+import(path : "onshape/std/feature.fs", version : "3149.0");
+import(path : "onshape/std/sheetMetalAttribute.fs", version : "3149.0");
+import(path : "onshape/std/sheetMetalInFlat.fs", version : "3149.0");
+import(path : "onshape/std/sheetMetalUtils.fs", version : "3149.0");
+import(path : "onshape/std/valueBounds.fs", version : "3149.0");
 
 /**
  * Specifies type of edge blend
@@ -30,6 +30,7 @@ export enum EdgeBlendType
     CHAMFER
 }
 
+const FILLET_NON_CIRCULAR_RADIUS = "radius";
 const FILLET_WIDTH = "filletWidth";
 
 /**
@@ -300,7 +301,7 @@ export function smEdgeBlendManipulatorChange(context is Context, definition is m
 {
     const operativeEntity = findManipulationEntity(context, definition);
     if (operativeEntity != undefined)
-        return onFilletControlManipulatorChange(context, definition, newManipulators, operativeEntity, FILLET_WIDTH);
+        return onFilletControlManipulatorChange(context, definition, newManipulators, operativeEntity, FILLET_NON_CIRCULAR_RADIUS, FILLET_WIDTH);
     else
         return definition;
 }

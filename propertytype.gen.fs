@@ -1,4 +1,4 @@
-FeatureScript 2985; /* Automatically generated version */
+FeatureScript 3149; /* Automatically generated version */
 // This module is part of the FeatureScript Standard Library and is distributed under the MIT License.
 // See the LICENSE tab for the license text.
 // Copyright (c) 2013-Present PTC Inc.
@@ -8,6 +8,7 @@ FeatureScript 2985; /* Automatically generated version */
 /**
  * Defines the type of property that is being applied to a part.
  * @value CUSTOM : Requires a custom property id to specify fully.
+ * @value TESSELLATION_QUALITY : Specified by a [TessellationQuality].
  */
 export enum PropertyType
 {
@@ -25,6 +26,7 @@ export enum PropertyType
     EXCLUDE_FROM_BOM,
     CUSTOM,
     MASS_OVERRIDE,
-    REVISION
+    REVISION,
+    TESSELLATION_QUALITY
 }
 
